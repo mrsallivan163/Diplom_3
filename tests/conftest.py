@@ -3,7 +3,7 @@ from selenium import webdriver
 from config import Url
 from locators import UIWorkerLocators
 from pages import UIWorkerWeb
-from utils.api_client import register_new_user_and_return_credentials, delete_user_by_auth_token
+from utils.api_client import Helper
 
 
 @pytest.fixture(params=['chrome', 'firefox'])
@@ -25,9 +25,9 @@ def pages(driver):
 
 @pytest.fixture
 def registered_user():
-    credentials = register_new_user_and_return_credentials()
+    credentials = Helper.register_new_user_and_return_credentials()
     yield credentials
-    delete_user_by_auth_token(credentials['auth_token'])
+    Helper.delete_user_by_auth_token(credentials['auth_token'])
 
 @pytest.fixture(scope='function')
 def logged_in_pages(pages, registered_user):
